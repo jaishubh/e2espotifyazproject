@@ -1,0 +1,15 @@
+{
+	"name": "e2espotify",
+	"properties": {
+		"trustModeClaimForMi": {
+			"value": "Disabled",
+			"editable": true
+		}
+	},
+	"location": "centralindia",
+	"identity": {
+		"type": "SystemAssigned",
+		"principalId": "e271f017-2244-408d-af3d-ffdf5bc7755c",
+		"tenantId": "2c4a19a9-1759-4206-882d-95ae98e1cdcc"
+	}
+}
