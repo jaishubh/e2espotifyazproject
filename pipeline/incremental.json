@@ -3,7 +3,7 @@
 	"properties": {
 		"activities": [
 			{
-				"name": "sqldb to adls",
+				"name": "sqldb_to_adls",
 				"type": "Copy",
 				"dependsOn": [
 					{
@@ -207,13 +207,16 @@
 		],
 		"parameters": {
 			"table": {
-				"type": "string"
+				"type": "string",
+				"defaultValue": "dimuser"
 			},
 			"schema": {
-				"type": "string"
+				"type": "string",
+				"defaultValue": "dbo"
 			},
 			"cdc_col": {
-				"type": "string"
+				"type": "string",
+				"defaultValue": "updated_at"
 			}
 		},
 		"variables": {
