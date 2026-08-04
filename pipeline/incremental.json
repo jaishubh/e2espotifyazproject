@@ -5,15 +5,17 @@
 			{
 				"name": "sqldb_to_adls",
 				"type": "Copy",
+				"state": "Inactive",
+				"onInactiveMarkAs": "Succeeded",
 				"dependsOn": [
 					{
-						"activity": "current_ts",
+						"activity": "cdc_col_value",
 						"dependencyConditions": [
 							"Succeeded"
 						]
 					},
 					{
-						"activity": "cdc_col_value",
+						"activity": "current_ts",
 						"dependencyConditions": [
 							"Succeeded"
 						]
@@ -190,6 +192,8 @@
 			{
 				"name": "current_ts",
 				"type": "SetVariable",
+				"state": "Inactive",
+				"onInactiveMarkAs": "Succeeded",
 				"dependsOn": [],
 				"policy": {
 					"secureOutput": false,
