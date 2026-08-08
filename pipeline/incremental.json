@@ -62,7 +62,7 @@
 				"type": "IfCondition",
 				"dependsOn": [
 					{
-						"activity": "Lookup1",
+						"activity": "delta_count",
 						"dependencyConditions": [
 							"Succeeded"
 						]
@@ -71,7 +71,7 @@
 				"userProperties": [],
 				"typeProperties": {
 					"expression": {
-						"value": "@equals(activity('Lookup1').output.firstRow.HasData, 1)",
+						"value": "@equals(activity('delta_count').output.firstRow.HasData, 1)",
 						"type": "Expression"
 					},
 					"ifTrueActivities": [
@@ -144,7 +144,7 @@
 				}
 			},
 			{
-				"name": "Copy data1",
+				"name": "updating_cdc",
 				"type": "Copy",
 				"dependsOn": [
 					{
@@ -221,7 +221,7 @@
 				]
 			},
 			{
-				"name": "Lookup1",
+				"name": "delta_count",
 				"type": "Lookup",
 				"dependsOn": [
 					{
