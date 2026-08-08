@@ -3,7 +3,7 @@
 	"properties": {
 		"activities": [
 			{
-				"name": "ForEach1",
+				"name": "for each",
 				"type": "ForEach",
 				"dependsOn": [],
 				"userProperties": [],
@@ -16,7 +16,7 @@
 					"batchCount": 3,
 					"activities": [
 						{
-							"name": "Execute Pipeline1",
+							"name": "incremental_copy",
 							"type": "ExecutePipeline",
 							"dependsOn": [],
 							"policy": {
@@ -46,6 +46,35 @@
 							}
 						}
 					]
+				}
+			},
+			{
+				"name": "alerts",
+				"type": "WebActivity",
+				"dependsOn": [
+					{
+						"activity": "for each",
+						"dependencyConditions": [
+							"Failed",
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"method": "POST",
+					"url": "https://prod-21.northcentralus.logic.azure.com:443/workflows/9870fb8c1056479cb6abfd4df2b34981/triggers/When_an_HTTP_request_is_received/paths/invoke?api-version=2016-10-01&sp=%2Ftriggers%2FWhen_an_HTTP_request_is_received%2Frun&sv=1.0&sig=DxgiSRxhTnBQ-4u5hnx-u1xgIDaTIhi_JM95yEjiSjo",
+					"body": {
+						"value": "{\npipelinename: \"@{pipeline().Pipeline}\" ,\npipelinerunID:\"@{pipeline().RunId}\"\n}",
+						"type": "Expression"
+					}
 				}
 			}
 		],
